@@ -72,6 +72,9 @@ struct ExamplesSplitView: View {
         } detail: {
             WelcomeDetailView()
         }
+        // On wide screens (iPad, the iPhone Duo's inner display) the sidebar floats over the
+        // example instead of pushing it aside and shrinking it.
+        .navigationSplitViewStyle(.prominentDetail)
         .toolbar {
             #if DEBUG
             ToolbarItem(placement: .automatic) {
