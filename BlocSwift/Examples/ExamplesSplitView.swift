@@ -415,6 +415,7 @@ struct WelcomeDetailView: View {
                 }
                 .padding(.top, Theme.Spacing.sm)
             }
+            .centeredOnScreen()
         }
     }
 }

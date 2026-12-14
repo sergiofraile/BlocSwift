@@ -63,15 +63,15 @@ struct CounterView: View {
                 // Portrait: stacked — tightens up on short screens (e.g. iPhone Duo cover display)
                 HeightAdaptiveStack { dense in
                     VStack(spacing: dense ? Theme.Spacing.xl : Theme.Spacing.huge) {
-                        Spacer()
+                        Spacer(minLength: 0)
                         hydrationBadge
                         counterCard(compact: dense)
-                        Spacer()
+                        Spacer(minLength: 0)
                         incrementDecrementRow
                         resetButtonsStack
-                        Spacer()
+                        Spacer(minLength: 0)
                     }
-                    .padding()
+                    .padding(.horizontal)
                 }
             }
         }

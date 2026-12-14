@@ -37,13 +37,14 @@ struct Driver: Decodable {
     let surname: String
     let nationality: String
     let birthday: String
-    let number: Int
+    /// The API sends `null` for a driver with no car number yet.
+    let number: Int?
     let shortName: String
 }
 
 extension Driver: Identifiable {
     var id: String {
-        return String(number)
+        return "\(name) \(surname)"
     }
 }
 

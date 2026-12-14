@@ -38,12 +38,15 @@ struct FormulaOneView: View {
                 switch formulaOneBloc.state {
                 case .initial:
                     initialStateView
+                        .centeredOnScreen()
                 case .loading:
                     loadingView
+                        .centeredOnScreen()
                 case .loaded(let drivers):
                     driversListView(drivers: drivers)
                 case .error(let error):
                     errorView(error: error)
+                        .centeredOnScreen()
                 }
             }
         }
@@ -171,12 +174,14 @@ struct FormulaOneView: View {
                     .foregroundColor(Theme.Palette.textPrimary)
                 
                 HStack(spacing: Theme.Spacing.sm) {
-                    Text("#\(driver.driver.number)")
-                        .font(Theme.Font.footnote(.bold, .monospaced))
-                        .foregroundColor(.cyan)
-                    
-                    Text("•")
-                        .foregroundColor(Theme.Palette.textQuaternary)
+                    if let number = driver.driver.number {
+                        Text("#\(number)")
+                            .font(Theme.Font.footnote(.bold, .monospaced))
+                            .foregroundColor(.cyan)
+
+                        Text("•")
+                            .foregroundColor(Theme.Palette.textQuaternary)
+                    }
 
                     Text(driver.team.teamName)
                         .font(Theme.Font.footnote(.medium))
